@@ -1,11 +1,10 @@
 Name:       harbour-gb-grid
 
-Summary:    My harbour-gb-grid application
+Summary:    Shows data from Great Britains electricity grid
 Version:    0
 Release:    1
 License:    LICENSE
 BuildArch:  noarch
-URL:        http://example.org/
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   libsailfishapp-launcher
@@ -16,7 +15,7 @@ BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  desktop-file-utils
 
 %description
-Short description of harbour-gb-grid Application
+Shows data from Great Britains electricity grid
 
 
 %prep

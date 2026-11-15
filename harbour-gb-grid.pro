@@ -18,7 +18,7 @@ DISTFILES += qml/harbour-gb-grid.qml \
     qml/cover/CoverPage.qml \
     qml/gridData.js \
     qml/listModelHelpers.js \
-    qml/pages/FirstPage.qml \
+    qml/pages/GenerationPage.qml \
     qml/pages/SecondPage.qml \
     rpm/harbour-gb-grid.changes.in \
     rpm/harbour-gb-grid.changes.run.in \

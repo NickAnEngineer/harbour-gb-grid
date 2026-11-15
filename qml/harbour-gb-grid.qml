@@ -8,7 +8,7 @@ ApplicationWindow {
     property int coverZeroCarbonText
 
     initialPage: Component {
-        FirstPage {}
+        GenerationPage {}
     }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations

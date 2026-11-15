@@ -3,12 +3,12 @@ Type=Application
 X-Nemo-Application-Type=silica-qt5
 Icon=harbour-gb-grid
 Exec=sailfish-qml harbour-gb-grid
-Name=GB Grid
+Name=harbour-gb-grid
 
 [X-Sailjail]
 # Replace with your organization as a reverse domain name
 OrganizationName=uk.NickAnEngineer
 # ApplicationName does not have to be identical to Name
-ApplicationName=gb-grid
+ApplicationName=GB Grid
 # Add the required permissions here
 Permissions=Internet
