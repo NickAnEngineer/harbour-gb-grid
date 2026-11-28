@@ -1,6 +1,6 @@
 Name:       harbour-gb-grid
 
-Summary:    Shows data from Great Britains electricity grid
+Summary:    Shows data from Great Britain's electricity grid
 Version:    0
 Release:    1
 License:    LICENSE
@@ -15,7 +15,7 @@ BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  desktop-file-utils
 
 %description
-Shows data from Great Britains electricity grid
+Shows data from Great Britain's electricity grid
 
 
 %prep

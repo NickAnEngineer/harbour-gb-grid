@@ -1,20 +1,32 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
+import Nemo.Configuration 1.0
 import "../gridData.js" as GridData
 import "../listModelHelpers.js" as ListModelHelpers
 
 Page {
-    property int currentSort: 0
-
-    id: page
-
     // The effective value will be restricted by ApplicationWindow.allowedOrientations
     allowedOrientations: Orientation.All
 
-    //    onStatusChanged: {
-    //        if (status === PageStatus.Active && pageStack.depth === 1)
-    //            pageStack.pushAttached("SecondPage.qml", {})
-    //    }
+    onStatusChanged: {
+        if (status === PageStatus.Active && pageStack.depth === 1)
+            pageStack.pushAttached("IntensityForecastPage.qml", {})
+    }
+
+    ConfigurationValue {
+        id: currentSortConfig
+        key: "/apps/harbour-gb-grid/currentSort"
+        defaultValue: 0
+    }
+
+    ConfigurationValue {
+        id: autoRefreshConfig
+        key: "/apps/harbour-gb-grid/autoRefresh"
+        defaultValue: false
+        onValueChanged: value === true ? updateTimer.start(
+                                             ) : updateTimer.stop()
+    }
+
     Timer {
         id: updateTimer
         interval: 60 * 1000
@@ -22,13 +34,8 @@ Page {
         running: false
         onTriggered: {
             console.log("Timer triggered")
-            GridData.downloadData()
-            GridData.getCarbonIntensity()
+            GridData.getData()
         }
-    }
-
-    ListModel {
-        id: generationModel
     }
 
     SilicaListView {
@@ -37,35 +44,34 @@ Page {
         anchors.bottomMargin: Theme.itemSizeMedium
         model: generationModel
         header: PageHeader {
-            title: qsTr("GB Generation Mix")
+            title: qsTr("Generation Mix: Now")
         }
 
         // PullDownMenu and PushUpMenu must be declared in SilicaFlickable, SilicaListView or SilicaGridView
         PullDownMenu {
             MenuItem {
-                text: updateTimer.running ? qsTr("Disable auto refresh") : qsTr(
-                                                "Enable auto refresh")
-                onClicked: updateTimer.running ? updateTimer.stop(
-                                                     ) : updateTimer.start()
+                text: autoRefreshConfig.value ? qsTr("Disable auto refresh") : qsTr(
+                                                    "Enable auto refresh")
+                onClicked: autoRefreshConfig.value = !autoRefreshConfig.value
             }
             MenuItem {
                 text: {
-                    if (currentSort === 0)
+                    if (currentSortConfig.value === 0)
                         return qsTr("Sort by generation")
                     else
                         return qsTr("Sort by fuel type")
                 }
                 onClicked: {
-                    if (currentSort === 0)
-                        currentSort = 1
+                    if (currentSortConfig.value === 0)
+                        currentSortConfig.value = 1
                     else
-                        currentSort = 0
-                    GridData.sortModel(currentSort)
+                        currentSortConfig.value = 0
+                    GridData.sortModel(currentSortConfig.value)
                 }
             }
             MenuItem {
                 text: qsTr("Refresh")
-                onClicked: GridData.downloadData()
+                onClicked: GridData.getData()
                 visible: !updateTimer.running
             }
         }
@@ -76,18 +82,29 @@ Page {
             Item {
                 anchors.fill: parent
                 Label {
-                    x: Theme.horizontalPageMargin
-                    anchors.bottom: parent.bottom
+                    id: nameLabel
+                    anchors.left: parent.left
+                    anchors.leftMargin: Theme.horizontalPageMargin
+                    anchors.verticalCenter: parent.verticalCenter
                     text: name
                     color: Theme.highlightColor
                     font.pixelSize: Theme.fontSizeLarge
                 }
 
                 Label {
+                    anchors.left: nameLabel.right
+                    anchors.leftMargin: Theme.horizontalPageMargin / 4
+                    anchors.baseline: nameLabel.baseline
+                    text: secondaryName
+                    color: Theme.highlightColor
+                    font.pixelSize: Theme.fontSizeExtraSmall
+                }
+
+                Label {
                     id: generationLabel
                     anchors.right: unitLabel.left
                     anchors.rightMargin: Theme.horizontalPageMargin / 4
-                    anchors.bottom: parent.bottom
+                    anchors.baseline: nameLabel.baseline
                     text: generation
                     color: Theme.highlightColor
                     font.pixelSize: Theme.fontSizeLarge
@@ -97,14 +114,18 @@ Page {
                     id: unitLabel
                     anchors.right: parent.right
                     anchors.rightMargin: Theme.horizontalPageMargin
-                    anchors.bottom: parent.bottom
+                    anchors.baseline: nameLabel.baseline
                     text: "MW"
                     color: Theme.highlightColor
                     font.pixelSize: Theme.fontSizeSmall
                 }
             }
         }
-        Component.onCompleted: GridData.downloadData()
+        Component.onCompleted: {
+            GridData.getData()
+            if (autoRefreshConfig.value === true)
+                updateTimer.start()
+        }
 
         ViewPlaceholder {
             enabled: generationNow.count === 0
@@ -123,6 +144,7 @@ Page {
         height: Theme.itemSizeMedium
 
         Label {
+            id: intensityLabelText
             anchors.bottom: parent.bottom
             text: qsTr("Carbon Intestisty")
             color: Theme.highlightColor
@@ -134,6 +156,7 @@ Page {
             anchors.right: intensityUnitLabel.left
             anchors.rightMargin: Theme.horizontalPageMargin / 4
             anchors.bottom: parent.bottom
+            anchors.baseline: intensityLabelText.baseline
             color: Theme.highlightColor
             font.pixelSize: Theme.fontSizeLarge
         }
@@ -142,6 +165,7 @@ Page {
             id: intensityUnitLabel
             anchors.right: parent.right
             anchors.bottom: parent.bottom
+            anchors.baseline: intensityLabelText.baseline
             text: "gCO2/kWh"
             color: Theme.highlightColor
             font.pixelSize: Theme.fontSizeSmall

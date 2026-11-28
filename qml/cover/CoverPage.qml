@@ -14,7 +14,7 @@ CoverBackground {
         Label {
             anchors.centerIn: parent.horizontalCenter
             Layout.alignment: Qt.AlignCenter
-            text: qsTr("GB Grid")
+            text: qsTr("GB Grid: Now")
             font.pixelSize: Theme.fontSizeMedium
         }
         //vertical spacer
@@ -33,13 +33,14 @@ CoverBackground {
             anchors.centerIn: parent.horizontalCenter
             Layout.alignment: Qt.AlignCenter
             Label {
+                id: coverTextGenerationLabel
                 text: coverGenerationText
                 font.pixelSize: Theme.fontSizeMedium
             }
             Label {
                 text: " MW"
                 font.pixelSize: Theme.fontSizeSmall
-                anchors.bottom: parent.bottom
+                anchors.baseline: coverTextGenerationLabel.baseline
                 color: Theme.secondaryColor
             }
         }
@@ -59,13 +60,14 @@ CoverBackground {
             Layout.alignment: Qt.AlignCenter
             anchors.centerIn: parent.horizontalCenter
             Label {
+                id: coverZeroCarbonLabel
                 text: coverZeroCarbonText
                 font.pixelSize: Theme.fontSizeMedium
             }
             Label {
                 text: " %"
                 font.pixelSize: Theme.fontSizeSmall
-                anchors.bottom: parent.bottom
+                anchors.baseline: coverZeroCarbonLabel.baseline
                 color: Theme.secondaryColor
             }
         }
@@ -85,13 +87,14 @@ CoverBackground {
             Layout.alignment: Qt.AlignCenter
             anchors.centerIn: parent.horizontalCenter
             Label {
+                id: coverCarbonIntenistyLabel
                 text: coverCarbonIntensityText
                 font.pixelSize: Theme.fontSizeMedium
             }
             Label {
                 text: " gCO2/kWh"
                 font.pixelSize: Theme.fontSizeSmall
-                anchors.bottom: parent.bottom
+                anchors.baseline: coverCarbonIntenistyLabel.baseline
                 color: Theme.secondaryColor
             }
         }

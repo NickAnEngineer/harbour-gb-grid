@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generator: Adobe Illustrator 17.0.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+
+<svg
+   version="1.1"
+   x="0px"
+   y="0px"
+   width="86px"
+   height="86px"
+   viewBox="0 0 86 86"
+   enable-background="new 0 0 86 86"
+   xml:space="preserve"
+   id="svg5"
+   sodipodi:docname="harbour-gb-grid.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:export-filename="harbour-gb-grid.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs5" /><sodipodi:namedview
+   id="namedview5"
+   pagecolor="#ffffff"
+   bordercolor="#000000"
+   borderopacity="0.25"
+   inkscape:showpageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="false"
+   inkscape:zoom="9.5377194"
+   inkscape:cx="29.828934"
+   inkscape:cy="37.220638"
+   inkscape:window-width="2560"
+   inkscape:window-height="1371"
+   inkscape:window-x="0"
+   inkscape:window-y="0"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="svg5"
+   inkscape:export-bgcolor="#ffffff00" />
+
+
+<path
+   id="path5"
+   style="fill:#00aad4;stroke-width:2.50582677;stroke:none;stroke-opacity:1;stroke-dasharray:none"
+   d="M 43 0.30078125 A 42.700001 42.700001 0 0 0 0.30078125 43 A 42.700001 42.700001 0 0 0 0.30078125 43.007812 L 0.30078125 85.699219 L 43 85.699219 L 85.699219 85.699219 L 85.699219 43 A 42.700001 42.700001 0 0 0 43 0.30078125 z "
+   inkscape:label="path5" /><path
+   id="path5-6"
+   style="fill:#008000;stroke:none;stroke-width:2.50583;stroke-dasharray:none;stroke-opacity:1"
+   inkscape:label="path5"
+   d="M 43.001953 65.390625 A 90.81897 33.658623 0 0 0 6.3027344 68.259766 C 6.3051633 72.072828 6.3062122 75.886174 6.3007812 79.699219 L 79.699219 79.699219 C 79.69424 75.886276 79.697817 72.072865 79.701172 68.259766 A 90.81897 33.658623 0 0 0 43.001953 65.390625 z " /><g
+   id="g9"
+   style="stroke:#49575d;stroke-opacity:1"><path
+     style="fill:none;stroke:#49575d;stroke-width:2.506;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     d="M 25.355173,71.32069 37.66207,14.086207 H 49.079311 L 60.644828,71.32069"
+     id="path7"
+     sodipodi:nodetypes="cccc" /><path
+     style="fill:none;stroke:#49575d;stroke-width:2.506;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     d="M 37.662069,14.531034 51.748276,28.963218 31.731035,43.395402 57.975862,57.827586 H 28.32069 L 54.862069,43.395402 34.844828,28.963218 49.07931,14.531034"
+     id="path8"
+     sodipodi:nodetypes="cccccccc" /><path
+     style="fill:none;stroke:#49575d;stroke-width:2.506;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     d="M 37.365517,14.071965 21.944827,27.565068 H 34.4"
+     id="path9"
+     sodipodi:nodetypes="ccc" /><path
+     style="fill:none;stroke:#49575d;stroke-width:2.506;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     d="m 49.090931,14.071965 15.42069,13.493103 h -12.45518"
+     id="path9-5"
+     sodipodi:nodetypes="ccc" /></g></svg>

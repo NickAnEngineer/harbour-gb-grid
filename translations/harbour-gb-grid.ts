@@ -21,9 +21,41 @@
     </message>
 </context>
 <context>
-    <name>FirstPage</name>
+    <name>GenerationPage</name>
     <message>
         <source>GB Generation Mix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable auto refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable auto refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sort by generation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sort by fuel type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No data yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pull down to refresh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Carbon Intestisty</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
