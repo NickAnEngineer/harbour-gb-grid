@@ -7,8 +7,8 @@ Name=GB Grid
 
 [X-Sailjail]
 # Replace with your organization as a reverse domain name
-OrganizationName=uk.NickAnEngineer
+OrganizationName=uk.nickanengineer
 # ApplicationName does not have to be identical to Name
-ApplicationName=GB Grid
+ApplicationName=GB-Grid
 # Add the required permissions here
 Permissions=Internet

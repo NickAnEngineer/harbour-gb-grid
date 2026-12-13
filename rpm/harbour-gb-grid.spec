@@ -1,7 +1,7 @@
 Name:       harbour-gb-grid
 
 Summary:    Shows data from Great Britain's electricity grid
-Version:    0
+Version:    1
 Release:    1
 License:    LICENSE
 BuildArch:  noarch
