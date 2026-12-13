@@ -3,9 +3,7 @@ var friendlyNames = ["Biomass", "Gas", "Coal", "ElecLink", "France", "Ireland", 
 var secondaryNames = ["", "CCGT", "", "Interconnect", "Interconnect", "Interconnect", "Interconnect", "Interconnect", "Interconnect", "Interconnect", "Interconnect", "Interconnect", "Interconnect", "Non Pumped", "", "OCGT", "", "", "Pumped", ""]
 var zeroCarbonSource = [false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, true, true]
 var nameCount = 20
-
-var totalGeneration = 0
-var percentZeroCarbon = 0
+var historicalNames = ["Biomass", "Coal", "Imports", "Gas", "Nuclear", "Other", "Hydro", "Solar", "Wind"]
 
 function compareGeneration(a, b) {
     return b['generation'] - a['generation']
@@ -18,7 +16,7 @@ function compareName(a, b) {
     return compareResult
 }
 
-function sortModel(sort) {
+function sortGenerationModel(sort) {
     if (sort === 0)
         ListModelHelpers.listModelSort(generationModel, compareName)
     else if (sort === 1)
@@ -63,7 +61,7 @@ function setDataInModel(fuelType, generation) {
 }
 
 // delete anything we didn't get new data for this time round
-function cleanModel() {
+function cleanGenerationModel() {
     for (var i = 0; i < generationModel.count; i++) {
         var item = generationModel.get(i)
         if (!item.touched) {
@@ -81,22 +79,94 @@ function updateTotalGeneration() {
     var runningZeroCarbon = 0
     for (var i = 0; i < generationModel.count; i++) {
         var item = generationModel.get(i)
-        runningTotal += item.generation
+        runningTotal += Math.abs(item.generation)
         for (var j = 0; j < nameCount; j++) {
             if (dataNames[j] === item.fuelType && zeroCarbonSource[j])
-                runningZeroCarbon += item.generation
+                runningZeroCarbon += Math.abs(item.generation)
         }
     }
-    totalGeneration = runningTotal
-    coverGenerationText = runningTotal
-    percentZeroCarbon = Math.round((runningZeroCarbon / runningTotal) * 100)
-    coverZeroCarbonText = percentZeroCarbon
+    var gwTotal = runningTotal / 1000
+    coverGenerationText = gwTotal.toFixed(2)
+    var percentZeroCarbon = Math.round((runningZeroCarbon / runningTotal) * 100)
+    coverZeroCarbonText = percentZeroCarbon.toFixed()
+}
+
+function averageHistoricalData(data) {
+    var sum = 0
+    for (var i = 0; i < data.length; i++)
+        sum += data[i]
+    return sum / data.length
+}
+
+function setHistoricalDataInModel(data) {
+    //if empty insert all
+    var dataSet = data['data']
+    if (historicalGenerationModel.count === 0) {
+        for (var i = 0; i < historicalNames.length; i++) {
+            historicalGenerationModel.insert(0, {
+                                                 "name": historicalNames[i],
+                                                 "data": {
+                                                     "time": data['time'],
+                                                     "data": dataSet[historicalNames[i]]
+                                                 },
+                                                 "average": averageHistoricalData(
+                                                                dataSet[historicalNames[i]])
+                                             })
+        }
+    } else {
+        //if not empty append new data
+        var item = historicalGenerationModel.get(0)
+        var time = item['data']['time']
+        var lastTime = new Date(time[time.length - 1])
+        var newDataCount = 0
+        for (var j = time.length - 1; j >= 0; j--) {
+            if (new Date(time[j]) > lastTime)
+                newDataCount++
+            else
+                break
+        }
+
+        if (newDataCount > 0) {
+            for (j = 0; j < historicalGenerationModel.count; j++) {
+                item = historicalGenerationModel.get(j)
+                for (var k = 0; k < historicalNames.length; k++) {
+                    if (item['name'] === historicalNames[k]) {
+                        var itemTime = item['data']['time']
+                        itemTime = itemTime.slice(newDataCount)
+                        var newTimeData = dataset[historicalNames[k]].slice(
+                                    -newDataCount)
+
+                        var itemData = item['data']['data']
+                        itemData = itemData.slice(newDataCount)
+                        var newData = dataset[historicalNames[k]].slice(
+                                    -newDataCount)
+
+                        for (var l = 0; l < newDataCount; l++) {
+                            itemTime.push(newTimeData[l])
+                            itemData.push(newData[l])
+                        }
+
+                        var newAverage = averageHistoricalData(itemData)
+
+                        historicalGenerationModel.setProperty(k, "data", {
+                                                                  "time": itemTime,
+                                                                  "data": itemData
+                                                              })
+                        historicalGenerationModel.setProperty(k, "average",
+                                                              newAverage)
+                        break
+                    }
+                }
+            }
+        }
+    }
 }
 
 function getData() {
     getGenerationData()
     getCarbonIntensity()
     getIntensityForecastData()
+    getHistoricalGenerationData()
 }
 
 function getGenerationData() {
@@ -124,9 +194,9 @@ function getGenerationData() {
                 var item = data[x]
                 setDataInModel(item['fuelType'], item['generation'])
             }
-            cleanModel()
+            cleanGenerationModel()
             updateTotalGeneration()
-            sortModel(currentSortConfig.value)
+            sortGenerationModel(currentSortConfig.value)
         }
     }
     httpReq.open("GET", url, true)
@@ -141,7 +211,7 @@ function getCarbonIntensity() {
         if (httpReq.readyState === XMLHttpRequest.DONE
                 && httpReq.status === 200) {
             var responseJSON = JSON.parse(httpReq.responseText)
-            var data = responseJSON['data'][0]['intensity']['actual']
+            var data = responseJSON['data'][0]['intensity']['forecast']
             intensityLabel.text = data
             coverCarbonIntensityText = data
             console.log("Got carbon intensity")
@@ -164,29 +234,139 @@ function getIntensityForecastData() {
             var data = responseJSON['data']
             if (data.length > 0) {
                 forecastListModel.clear()
-                for (var x = 0; x < data.length; x++) {
-                    var item = data[x]
+                for (var i = 0; i < data.length; i++) {
+                    var item = data[i]
+                    var itemNext = data[i + 1]
                     var fromTime = new Date(item['from'])
-                    var toTime = new Date(item['to'])
-                    var fromHours = fromTime.getHours(
-                                ) === 0 ? "00" : fromTime.getHours()
-                    var fromMins = fromTime.getMinutes(
-                                ) === 0 ? "00" : fromTime.getMinutes()
-                    var toHours = toTime.getHours(
-                                ) === 0 ? "00" : toTime.getHours()
-                    var toMins = toTime.getMinutes(
-                                ) === 0 ? "00" : toTime.getMinutes()
-                    var timeRangeString = fromHours + ":" + fromMins + " - "
-                            + toHours + ":" + toMins
-                    var intensity = item['intensity']
+                    var toTime
+                    var timeRangeString
+                    var intensity
+                    var fromHours
+                    var fromMins
+                    var toHours
+                    var toMins
+
+                    // downsample to hourly
+                    if (fromTime.getMinutes() === 0) {
+                        toTime = new Date(itemNext['to'])
+                        fromHours = fromTime.getHours(
+                                    ) === 0 ? "00" : fromTime.getHours()
+                        fromMins = fromTime.getMinutes(
+                                    ) === 0 ? "00" : fromTime.getMinutes()
+                        toHours = toTime.getHours(
+                                    ) === 0 ? "00" : toTime.getHours()
+                        toMins = toTime.getMinutes(
+                                    ) === 0 ? "00" : toTime.getMinutes()
+                        timeRangeString = fromHours + ":" + fromMins + " - "
+                                + toHours + ":" + toMins
+                        var intensity1 = item['intensity']['forecast']
+                        var intensity2 = itemNext['intensity']['forecast']
+                        intensity = Math.round((intensity1 + intensity2) / 2)
+                        i++
+                    } else {
+                        toTime = new Date(item['to'])
+                        fromHours = fromTime.getHours(
+                                    ) === 0 ? "00" : fromTime.getHours()
+                        fromMins = fromTime.getMinutes(
+                                    ) === 0 ? "00" : fromTime.getMinutes()
+                        toHours = toTime.getHours(
+                                    ) === 0 ? "00" : toTime.getHours()
+                        toMins = toTime.getMinutes(
+                                    ) === 0 ? "00" : toTime.getMinutes()
+                        timeRangeString = fromHours + ":" + fromMins + " - "
+                                + toHours + ":" + toMins
+                        intensity = item['intensity']['forecast']
+                    }
 
                     forecastListModel.append({
                                                  "timeRange": timeRangeString,
-                                                 "intensity": intensity['forecast']
+                                                 "intensity": intensity
                                              })
                 }
             }
             console.log("Got carbon intensity forecast")
+        }
+    }
+    httpReq.open("GET", url, true)
+    httpReq.send()
+}
+
+function getHistoricalGenerationData() {
+    var nowTs = new Date()
+    var timeString = nowTs.toISOString()
+    var url = "https://api.carbonintensity.org.uk/generation/" + timeString + "/pt24h"
+
+    var httpReq = new XMLHttpRequest()
+    httpReq.onreadystatechange = function () {
+        if (httpReq.readyState === XMLHttpRequest.DONE
+                && httpReq.status === 200) {
+            var responseJSON = JSON.parse(httpReq.responseText)
+            var data = responseJSON['data']
+            if (data.length > 0) {
+                var timeArray = []
+                var biomass = []
+                var coal = []
+                var imports = []
+                var gas = []
+                var nuclear = []
+                var other = []
+                var hydro = []
+                var solar = []
+                var wind = []
+                for (var i = 0; i < data.length; i++) {
+                    var item = data[i]
+                    timeArray.push(item['from'])
+                    var mix = item['generationmix']
+                    for (var j = 0; j < mix.length; j++) {
+                        var mixPart = mix[j]
+                        switch (mixPart['fuel']) {
+                        case 'biomass':
+                            biomass.push(mixPart['perc'])
+                            break
+                        case 'coal':
+                            coal.push(mixPart['perc'])
+                            break
+                        case 'imports':
+                            imports.push(mixPart['perc'])
+                            break
+                        case 'gas':
+                            gas.push(mixPart['perc'])
+                            break
+                        case 'nuclear':
+                            nuclear.push(mixPart['perc'])
+                            break
+                        case 'other':
+                            other.push(mixPart['perc'])
+                            break
+                        case 'hydro':
+                            hydro.push(mixPart['perc'])
+                            break
+                        case 'solar':
+                            solar.push(mixPart['perc'])
+                            break
+                        case 'wind':
+                            wind.push(mixPart['perc'])
+                        }
+                    }
+                }
+            }
+
+            setHistoricalDataInModel({
+                                         "time": timeArray,
+                                         "data": {
+                                             "Biomass": biomass,
+                                             "Coal": coal,
+                                             "Imports": imports,
+                                             "Gas": gas,
+                                             "Nuclear": nuclear,
+                                             "Other": other,
+                                             "Hydro": hydro,
+                                             "Solar": solar,
+                                             "Wind": wind
+                                         }
+                                     })
+
+            console.log("Got historical generation")
         }
     }
     httpReq.open("GET", url, true)

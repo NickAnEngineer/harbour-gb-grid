@@ -38,7 +38,7 @@ CoverBackground {
                 font.pixelSize: Theme.fontSizeMedium
             }
             Label {
-                text: " MW"
+                text: " GW"
                 font.pixelSize: Theme.fontSizeSmall
                 anchors.baseline: coverTextGenerationLabel.baseline
                 color: Theme.secondaryColor

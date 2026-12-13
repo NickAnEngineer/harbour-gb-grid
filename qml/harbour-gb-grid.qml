@@ -5,9 +5,13 @@ import "pages"
 ApplicationWindow {
     id: root
 
-    property int coverGenerationText
+    property string coverGenerationText
     property string coverCarbonIntensityText
-    property int coverZeroCarbonText
+    property string coverZeroCarbonText
+
+    ListModel {
+        id: historicalGenerationModel
+    }
 
     ListModel {
         id: generationModel
