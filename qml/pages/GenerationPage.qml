@@ -66,7 +66,7 @@ Page {
                         currentSortConfig.value = 1
                     else
                         currentSortConfig.value = 0
-                    GridData.sortModel(currentSortConfig.value)
+                    GridData.sortGenerationModel(currentSortConfig.value)
                 }
             }
             MenuItem {
